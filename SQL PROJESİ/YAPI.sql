@@ -1,0 +1,27 @@
+CREATE TABLE Yazarlar (
+    YazarID INT IDENTITY(1,1) PRIMARY KEY,
+    YazarAd VARCHAR(50) NOT NULL,
+    YazarSoyad VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE Kitaplar (
+    KitapID INT IDENTITY(1,1) PRIMARY KEY,
+    KitapAD VARCHAR(150) NOT NULL UNIQUE,
+    KitapTarihi INT,
+    YazarID INT FOREIGN KEY REFERENCES Yazarlar(YazarID)
+);
+
+CREATE TABLE Uyeler (
+    UyeID INT IDENTITY(1,1) PRIMARY KEY,
+    UyelerAD VARCHAR(50) NOT NULL,
+    UyelerSoyad VARCHAR(50) NOT NULL,
+    UyelerEposta VARCHAR(100) UNIQUE
+);
+
+CREATE TABLE ODUNCALMA (
+    ÝþlemID INT IDENTITY(1,1) PRIMARY KEY,
+    ÖdünçAlmaTarihi DATE NOT NULL,
+    ÝadeTarihi DATE,
+    KitapID INT FOREIGN KEY REFERENCES Kitaplar(KitapID),
+    UyeID INT FOREIGN KEY REFERENCES Uyeler(UyeID)
+);
